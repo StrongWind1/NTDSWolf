@@ -56,9 +56,16 @@ ntdswolf = "ntdswolf.cli.app:main"
 # Pin the upstream git dependencies to specific commits for reproducible builds.
 # dissect and dpapi-ng are sourced from git for fixes not yet in a PyPI release.
 [tool.uv.sources]
-dissect-database = { git = "https://github.com/fox-it/dissect.database", rev = "c6fedbb0e1d878e1fb499f5458275b0e474aa95b" }
-dissect-regf = { git = "https://github.com/fox-it/dissect.regf", rev = "420d59387524e43a559c8253b21c44075f593523" }
+dissect-database = { git = "https://github.com/fox-it/dissect.database", rev = "e85325b1d9b7dca50dc034a7631af1fe6ee5e1c2" }
+dissect-regf = { git = "https://github.com/fox-it/dissect.regf", rev = "ed4f46f809b6a9d3b105ff373e45d8772832aefe" }
 dpapi-ng = { git = "https://github.com/jborean93/dpapi-ng", rev = "eac650f928af3eee494f7312131d540a81c5e8af" }
+
+[tool.uv]
+# dissect.regf main requires dissect.cstruct 5 while dissect.database main
+# still requires 4 and imports cstruct 4 APIs (dissect.cstruct.utils). regf's
+# move to 5 changed only its type stubs, so both run on 4. Drop this once
+# https://github.com/fox-it/dissect.database/pull/67 lands.
+override-dependencies = ["dissect.cstruct>=4,<5"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ntdswolf"]
